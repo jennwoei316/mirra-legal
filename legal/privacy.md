@@ -129,6 +129,7 @@ We share only what is technically necessary, only with the following parties:
 | **Meta Platforms, Inc. (Conversions API)** | Hashed phone, `ad_id`, event timestamp, event name | Server-side conversion measurement and ad optimization for our own ad account |
 | **Google LLC (Google Workspace / Sheets)** | Conversation logs as described above | Data store under our paid Workspace contract |
 | **n8n GmbH (self-hosted workflow software)** | Transient webhook payloads | In-flight routing only — n8n does not retain |
+| **DigitalOcean, LLC (server hosting)** | The data that passes through our own n8n server, which runs on a server we rent from them | Hosting of our server |
 | **Anthropic, PBC (Claude)** | Ad results, ad texts and pictures; where a sale must be matched to an ad, the order and conversation records needed for that | AI assistant used by our team to read results, prepare ads and check that sales are counted correctly |
 | **OpenAI (ChatGPT / Codex)** | The same as for Anthropic | AI assistant used by our team for the same work |
 
