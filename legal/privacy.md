@@ -1,7 +1,7 @@
 # Privacy Policy — Mirra Bento Marketing Operations App
 
 **Effective date:** 2026-05-14
-**Last updated:** 2026-05-14
+**Last updated:** 2026-12-26 (names our service providers, the Pinxin Vegan brand and the reading of ad results)
 **Operator:** Gaia Eats Sdn Bhd (trading as Mirra Bento), Selangor, Malaysia
 **App name:** ads upload (Meta App ID `1647272119493183`)
 **Contact for privacy requests:** jenn@gaiafoodtech.com
@@ -11,13 +11,14 @@
 ## 1. Who we are
 
 Gaia Eats Sdn Bhd ("Gaia Eats", "we", "us") operates **Mirra Bento**, a Malaysian
-plant-based meal subscription service. This privacy policy explains how our
+plant-based meal subscription service, and **Pinxin Vegan**, a vegan food brand
+that sells in Malaysia and Singapore. This privacy policy explains how our
 internal marketing-operations Meta App (display name "ads upload") collects,
 uses, stores, and disposes of data that flows through the Meta Platform when
 prospective and existing Mirra Bento customers interact with our
 Click-to-Messenger and Click-to-Instagram-DM advertisements.
 
-The App is **internal tooling** for Mirra Bento's marketing team. It is not a
+The App is **internal tooling** for the marketing team of Gaia Eats. It is not a
 consumer-facing product. End users (the people whose data the App processes)
 are members of the public who choose to message Mirra Bento on Facebook
 Messenger or Instagram Direct after clicking one of our paid advertisements.
@@ -43,10 +44,16 @@ send us a message, the App receives the following from Meta Platform APIs
 | **Conversation timestamp** | Webhook envelope | Time-window matching to subsequent purchase |
 | **Phone number (only if the user voluntarily provides it in conversation)** | Free-text message body | SHA-256 hashed before storage; used for Meta Conversions API (CAPI) matching when the same user later places an order |
 
+**Ad results.** The App also reads the results of our own ad accounts, including
+Pinxin Vegan, through the Meta Marketing API (`ads_read` and `ads_management`
+permissions): spend, impressions, clicks, number of conversations and number of
+purchases per ad, and the text, picture and settings of our own ads. These are
+totals per ad. They do not name any person.
+
 We **do not** collect: profile photos, friends lists, email addresses other
 than what a user voluntarily types into the chat, location data, payment
-data, or any data from accounts other than the Mirra Bento Facebook Page and
-the Mirra Bento Instagram Professional account.
+data, or any data from accounts other than the Facebook Pages, Instagram
+Professional accounts and ad accounts of our own brands.
 
 We **do not** read messages on threads that were not initiated by clicking a
 Mirra Bento ad, beyond the minimum necessary for human operators to reply.
@@ -72,6 +79,9 @@ conversion measurement for our own marketing campaigns.** Specifically:
    "Ad X drove 42 DMs and 6 purchases this week") feed into our internal
    marketing dashboards.
 
+4. **Managing our own ads** — We use the ad results to create ads, to change
+   budgets and to pause ads in our own ad accounts.
+
 Lawful bases under PDPA: legitimate interest (running our own advertising)
 and, where phone numbers are voluntarily provided in conversation, the user's
 implicit consent to be contacted/served by Mirra Bento.
@@ -88,7 +98,7 @@ Meta's own optimization within our ad account.
 |---|---|---|---|
 | **Google Sheets (Google Workspace)** via WAHA workflow processor | Conversation logs, `referral.ad_id`, timestamps, hashed phone | At rest: Google-managed encryption. In transit: HTTPS. | Restricted to two named Mirra/Gaia staff with Google Workspace 2FA. |
 | **JSONL ledger** at `~/.openclaw/production/capi/logs/` on company-owned macOS workstations | Server-side CAPI event payloads, hashed phone, ad_id, timestamps | At rest: macOS FileVault full-disk encryption. In transit: HTTPS. | Restricted to authorized Mirra/Gaia staff with macOS account password. |
-| **Meta Conversions API** | We push events to Meta — we don't pull from Meta | Meta-managed | Meta's CAPI endpoint only |
+| **Meta Conversions API** | We push events to Meta; this interface returns no personal data to us | Meta-managed | Meta's CAPI endpoint only |
 | **n8n workflow processor** (self-hosted) | Transient routing of webhook → Sheets/JSONL | In transit: HTTPS. No long-term storage in n8n itself. | Restricted to the marketing operator. |
 
 Phone numbers are **SHA-256 hashed at the earliest possible point in the
@@ -119,19 +129,20 @@ We share only what is technically necessary, only with the following parties:
 | **Meta Platforms, Inc. (Conversions API)** | Hashed phone, `ad_id`, event timestamp, event name | Server-side conversion measurement and ad optimization for our own ad account |
 | **Google LLC (Google Workspace / Sheets)** | Conversation logs as described above | Data store under our paid Workspace contract |
 | **n8n GmbH (self-hosted workflow software)** | Transient webhook payloads | In-flight routing only — n8n does not retain |
+| **Anthropic, PBC (Claude)** | Ad results, ad texts and pictures; where a sale must be matched to an ad, the order and conversation records needed for that | AI assistant used by our team to read results, prepare ads and check that sales are counted correctly |
+| **OpenAI (ChatGPT / Codex)** | The same as for Anthropic | AI assistant used by our team for the same work |
 
 We do **not** share data with advertisers other than ourselves, data
 brokers, analytics aggregators, AI training providers, or marketing
-agencies. We do not transfer data outside the People's Republic of China
-restrictions, and personal data is held on Google and Meta infrastructure in
-their standard global regions under their respective data protection
-agreements.
+agencies. The providers named above run their services in several countries,
+so data may be processed outside Malaysia, under their respective data
+protection agreements.
 
 ---
 
 ## 7. Your rights
 
-If you have messaged the Mirra Bento Facebook Page or Instagram account after
+If you have messaged the Facebook Page or Instagram account of one of our brands after
 clicking one of our ads and you would like to:
 
 - **Know what we have** about your conversation
